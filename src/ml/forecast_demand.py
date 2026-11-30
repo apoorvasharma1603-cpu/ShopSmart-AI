@@ -20,7 +20,6 @@ print(f"Training: {train.index[0].date()} to {train.index[-1].date()} ({len(trai
 print(f"Test:     {test.index[0].date()} to {test.index[-1].date()} ({len(test)} days)")
 print()
 
-
 def errors(actual, forecast):
     """Return the two error measures: MAE and RMSE (lower is better)."""
     mae = mean_absolute_error(actual, forecast)

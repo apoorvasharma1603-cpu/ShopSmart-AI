@@ -16,7 +16,7 @@ from src.ml.churn_models import build_logistic_regression, build_random_forest
 
 # Customers whose chance of leaving is at or above this number are flagged.
 # Choose your own after reading the threshold table from evaluate_churn.py.
-THRESHOLD = 0.6
+THRESHOLD = 0.4
 
 MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "churn_model.joblib"
 
