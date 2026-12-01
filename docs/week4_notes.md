@@ -45,3 +45,65 @@ I’m really sorry your package arrived damaged. Please keep the item and reach 
 
 8.	What temperature did you use for the chatbot and for the classifier, and why do they differ?
 - As we can see in the chat.py the chatboit uses a tmeperature of 0.3 which provides a simple and friendly responses. The clasifier should use a lower temperature, likely 0 to produce more predictable and structures outputs.
+
+
+**PART B**
+
+1.	What is an embedding? Explain it as if to a friend who has never heard the word.
+- An embedding is the process of converting words into numbers so that the computer will be ableto understand it. Sentences with similar meaning get number representations that are closer to eachother.
+
+2.	In Step B5, how did your predicted order of the six pairs compare with the real one? Which pair surprised you, and why?
+-     similarity | sentence A                 /       sentence B
+      -----------|----------------------------
+      0.94 | You can return opened shampoo.  /  You cannot return opened shampoo.
+      0.59 | How much does express delivery cost?  /  What is the charge for next-day shipping?
+      0.56 | How do I get a refund?  /  I want my money back.
+      0.54 | My parcel arrived damaged.  /  The package was broken when it came.
+      0.07 | How do I reset my password?  /  Can I pay with UPI?
+      0.02 | I love watching cricket.  /  What is your return policy?
+As we can see from the above output the first statement 
+"You can return opened shampoo" and " You cannot return opened shampoo" has the highest similarity of 0.94 even though both the statements have different meanings. This suprised me that two sentences with different meaning can have that high similarity just because they have two same words.
+
+3.	What did the “can return” / “cannot return” pair show you about the limits of embeddings?
+- These two sentences showed that embedding can just recognize simsilar words but cannot understand the important differences in intent such as negative intent. The words "can and "cannot" change the meaning of the sentence but the embedding was not able to understand this and gave a similarity of 0.94 between both the statements.
+
+4.	Look at your Step B6 results. Which questions did keyword search fail or get wrong, and what did meaning search do instead?
+- Keyword search got two of the questions results wrong the first one being "My parcel was crushed when it arrived." it gave "found nothing", and the second one being "Can I pay when the order arrives?" the keyword search gave "Damaged or wrong items". 
+Meaning Search on the other hand was able to figure out the meaning of the question and provide the correct department.
+QUESTION: My parcel was crushed when it arrived.
+meaning search:
+    1. Damaged or wrong items (similarity 0.49)
+    2. Delivery times and charges (similarity 0.29)
+    3. Returns and refunds (similarity 0.28)
+QUESTION: Can I pay when the order arrives?
+  meaning search:
+    1. Payment options (similarity 0.49)
+    2. Delivery times and charges (similarity 0.43)
+    3. Damaged or wrong items (similarity 0.40)
+The correct departments i.e, "Damaged or wrong items" for the first question and "Payment options" for the second question had the highest similarity in meaning serach.
+
+5.	How did meaning search cope with your three questions (the paraphrase, the typing mistakes and the mixed-language question)?
+- QUESTION: Refund kab milega?
+  keyword search: Returns and refunds (1 shared word)
+  meaning search:
+    1. Damaged or wrong items (similarity 0.37)
+    2. Cancelling an order (similarity 0.34)
+    3. Payment options (similarity 0.31)
+
+QUESTION: I want to retrn the shampoo I opened.
+  keyword search: Returns and refunds (2 shared words)
+  meaning search:
+    1. Shampoo 250 ml (similarity 0.54)
+    2. Returns and refunds (similarity 0.38)
+    3. Body lotion 400 ml (similarity 0.31)
+
+QUESTION: Can i return the product if i dont want it and i have opened it?
+  keyword search: Returns and refunds (2 shared words)
+  meaning search:
+    1. Returns and refunds (similarity 0.53)
+    2. Damaged or wrong items (similarity 0.38)
+    3. Cancelling an order (similarity 0.33)
+
+6.	What two sections did you add, and how did you make sure they were short, about one topic and consistent with the rest?
+- The two new topics i added was 'Privacy of your data" and "Gift Wrapping" the gift wrapping was short with just how do add gift wrapping option and how much will the extra fees be for gist wrapping and the Privacy of your data section was consistent as if anyone wants to access customer data they will be sent a one-time password to the registered phone number.
+
