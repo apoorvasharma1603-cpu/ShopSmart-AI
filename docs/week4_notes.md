@@ -107,3 +107,47 @@ QUESTION: Can i return the product if i dont want it and i have opened it?
 6.	What two sections did you add, and how did you make sure they were short, about one topic and consistent with the rest?
 - The two new topics i added was 'Privacy of your data" and "Gift Wrapping" the gift wrapping was short with just how do add gift wrapping option and how much will the extra fees be for gist wrapping and the Privacy of your data section was consistent as if anyone wants to access customer data they will be sent a one-time password to the registered phone number.
 
+
+**PART C** 
+
+1.	Explain retrieve, augment and generate, using an example from your own chat tests.
+- Retrieve: The system searches the knowledge base and finds the  suitable information for the user's question.
+  Augment: The retrieved question is added to the user's question as context.
+  Generate: The AI uses the question and the retrieved context to generate an answer.
+  Example: "HOW DO I GET MY MONEY BACK FOR SOMETHING I BOUGHT?"
+  Retrieve: The system found the "Returns and Refunds" section.
+  Augment: It provided the refund policy as the context to the AI.
+  Generate: The AI explained the 14-day return period and the 5-7 days refund processing time.
+
+
+2.	What cutoff (MAX_DISTANCE) did you choose? Give the two numbers from rag_eval.py that your choice was based on, and explain why. Did explain_retrieval.py make you change it?
+- I chose 0.6 as the MAX_DISTANCE.
+The two numbers given after running rag_eval.py fro the cutoffs were:
+=== CHOOSING A CUTOFF ===
+Covered questions:     closest distances run up to 0.681
+Not-covered questions: closest distances start at 0.532
+The two groups overlap, so no cutoff is perfect. Choose one by judgement.
+I chose 0.6 as a practical balance. Questions with a distance above 0.6 are treated as not sufficiently revelenat, so the chatbot can avoid using unrelated information.
+The explain_retrieval.py experiments helped me understand how the cutoff works. For example:
+- "Can I cancel after it ships?" had a distance of 0.389, so the cancellation section was retrieved.
+- "Do you sell sofas?" had a distance of 0.789, so no information was retrieved.
+The outputs show that the cutoff remained at 0.6.
+
+3.	What happened in Experiment 1 (the follow-up question), and why?
+- In experiment 1 i asked the chatbot " How do i get my money back for something i bought?" and the chatbot successfully retrieved rge correct information and section, when i asked the follow up question " And what if its opened?" The chatbot failed retrieve the correct information and replied that it did not have the information.
+Reason: The retrieval system searched the follow up question by itself by not including the previous question about getting the refund. THerefore it did not understand the "it" in the follow-up question causing it to reply that did not have the information.
+
+4.	What happened in Experiment 2 when you changed 14 days to 30 days? What happened when you edited the file but did not rebuild the index? Why is this an advantage over changing the model?
+- In experiment 2 i changed the return period from 14 days to 30 days and after rebuilding the ChromDB index, the chatbot started answering that most items can be returned with in 30 days instead of 14 days. 
+But if i try to run it without rebuilding the ChromaDB index then the chatbot continued using the old information as ChromaDB still had the previous information. This happens because the vector database store the knowledge chunks and their embeddings. Editing the original file will not automatically update the stored index.
+Advantage over changing the model: With RAG, i can update information such as return policies, delivery changes or payment rules, by just edidting the knowledege base and rebuilding ChromaDB index instead of trying to retrain the whole model everytime i update the data.
+
+5.	What happened in Experiment 4 (the ₹5,000 cash on delivery question)? What does it show about RAG?
+- When i asked the chatbot "Can I pay cash on delivery for a ₹5,000 order?", the chatbot answered that cash on delivery is available only for orders up to ₹3,000. It explained that a ₹5,000 order must be paid for using UPI, debit/credit cards or net banking. This answer was retrieved from the Payment options section of the knowledge base. This shows that RAG can provide answers based on specific business information stored in the knowledge base. The AI does not need to be retrained whenever we want it to use updated business policies.
+
+6.	What was your score on the ten-question test, and what was the most interesting failure you found?
+-  My final ten-question test score was 10/10 fully correct. with no failures. The most intersting failure i found duirng the previous experimenst was the follow-up question "And what if its opened?", even though the chatbot had answered the refund question properly it searched the follow-up question as a new question and not finding the context in the question to find an answer it failed. 
+
+7.	Describe one way your assistant could still give a wrong answer even with RAG, and one change that would reduce the risk.
+- Even with RAG, the chatbot can give wrong answers if the information in the knowledge base is outdated, or incorrect. For example if the knowledege base says that the return period is 30 days instead of 14 days then the chatbot will also answr 30 day. To avoid this risk we have to regularly update and verify the knowledge base files and rebuild it to the ChromaDB index everytime the information changes.
+
