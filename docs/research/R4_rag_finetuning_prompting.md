@@ -1,9 +1,9 @@
-R4 RAG FINETUNING PROMPTING
+R4 RAG FINE-TUNING and PROMPTING
 
 1. QUESTION AND SCOPE:
 Quesion: Which approach- prompt engineering, RAG, fine-tuning, or a combination; is most suitable way to make ShopSMart's customer-support assistant answer help-centre questions accurately.
 Scope: It compares their cost, implementation effort, data requirements, knowledge freshness and risks, then considers three vector-search tools: Chroma, FAISS and pgvector. The focus is ShopSmart’s current small, changing help centre and its limited team and free-tool budget, rather than large enterprise deployments
-
+S
 2. FINDINGS:
  
  2.1  Prompt Engineering, RAG, Fine-Tuning:
